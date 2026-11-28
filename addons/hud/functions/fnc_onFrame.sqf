@@ -23,6 +23,11 @@ if (player isNotEqualTo GVAR(unit)) then {
 
 private _type = [headgear player] call FUNC(getHelmetType);
 
+// Seat in a vehicle: drives the visibility (vehicle setting) and the vehicle block
+GVAR(seat) = [] call FUNC(getSeat);
+GVAR(isCrew) = !(GVAR(seat) in ["foot", "passenger"]);
+GVAR(vehicleBlock) = GVAR(isCrew) && {GVAR(showVehicle)};
+
 // Power state: HUD enabled with a compatible helmet. Unlike the visibility, it does not change
 // with the camera or the vehicle seat, so the on / off sounds are not played all the time.
 private _powered = GVAR(enabled) && {_type != ""} && {alive player};
@@ -48,7 +53,7 @@ if (!GVAR(visible) || {_type != GVAR(type)}) then {
 
 // Screen resolution, interface size or display settings changed (or new display): recompute the layout.
 // Done before anything is drawn, the compass and the notifications use its results.
-private _layoutKey = [safeZoneW, safeZoneH, getResolution select 0, getResolution select 1, GVAR(scale), GVAR(opacity), GVAR(compassScale), GVAR(radioPosition), GVAR(font)];
+private _layoutKey = [safeZoneW, safeZoneH, getResolution select 0, getResolution select 1, GVAR(scale), GVAR(opacity), GVAR(compassScale), GVAR(radioPosition), GVAR(font), GVAR(vehicleBlock)];
 if (_layoutKey isNotEqualTo GVAR(layoutKey)) then {
     GVAR(layoutKey) = _layoutKey;
     [] call FUNC(layout);
@@ -59,6 +64,7 @@ if (_layoutKey isNotEqualTo GVAR(layoutKey)) then {
 if (diag_tickTime >= GVAR(nextSlowUpdate)) then {
     GVAR(nextSlowUpdate) = diag_tickTime + CWH_SLOW_UPDATE_INTERVAL;
 
+    [] call FUNC(updateVehicle);
     [] call FUNC(updateWeapon);
     [] call FUNC(updateGrenade);
     [] call FUNC(updateHealth);
@@ -76,10 +82,11 @@ if (diag_tickTime >= GVAR(nextSlowUpdate)) then {
     CWH_CTRL_SUNFILTER ctrlShow GVAR(sunFilter);
     CWH_CTRL_CRACK ctrlShow (player getVariable [QGVAR(broken), false]);
 
-    // Vanilla weapon info: hidden while our weapon block replaces it, in its original state otherwise.
+    // Vanilla weapon / vehicle info: hidden while our weapon or vehicle block replaces it, in its original state otherwise.
     // Checked continuously as it can be changed behind our back (mission init, other scripts).
     private _shownHUD = shownHUD;
-    private _showVanillaInfo = !GVAR(showWeapon) && {GVAR(savedInfo)};
+    private _replaced = [GVAR(showWeapon), GVAR(vehicleBlock)] select GVAR(isCrew);
+    private _showVanillaInfo = !_replaced && {GVAR(savedInfo)};
     if ((_shownHUD select 1) isNotEqualTo _showVanillaInfo) then {
         _shownHUD set [1, _showVanillaInfo];
         showHUD _shownHUD;

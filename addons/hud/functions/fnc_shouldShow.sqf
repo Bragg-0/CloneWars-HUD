@@ -28,16 +28,21 @@ if (GVAR(featureCamera) != "" || {!isNull curatorCamera}) exitWith {false};
 // Remote controlling a unit, drone or turret
 if (isRemoteControlling player || {cameraOn != player && {cameraOn != objectParent player}}) exitWith {false};
 
-// In a vehicle: only as passenger (cargo or FFV seat)
-private _vehicle = objectParent player;
-if (!isNull _vehicle && {
-    fullCrew [_vehicle, "", false] findIf {(_x select 0) == player && {(_x select 1) == "cargo" || {_x select 4}}} == -1
-}) exitWith {false};
-
 // Night vision / thermal
 if (GVAR(hideInVisionModes) && {currentVisionMode player != 0}) exitWith {false};
 
 private _view = cameraView;
+
+// In a vehicle: passengers always, crew depending on the setting, never in a turret optic
+if (GVAR(isCrew) && {
+    _view == "GUNNER" || {
+        switch (GVAR(vehicleMode)) do {
+            case "all": {false};
+            case "driver": {GVAR(seat) != "driver"};
+            default {true};
+        }
+    }
+}) exitWith {false};
 
 // Binoculars, laser designators, rangefinders
 if (_view == "GUNNER" && {

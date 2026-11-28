@@ -53,6 +53,7 @@ The mod uses the CBA settings system. Access the options via:
 - **Enable Sun Filter by Default**: Darker visor on mission start
 - **Enable Third Person**: Allows HUD display in third-person view
 - **Hide in Night/Thermal Vision**: Hides the HUD while night or thermal vision is active
+- **HUD in Vehicles**: Passengers only, passengers + pilots and drivers, or all seats (always hidden in a turret optic)
 
 #### Display
 - **HUD Scale**: Size of the info elements (weapon, grenades, heading)
@@ -65,6 +66,7 @@ The HUD adapts to any aspect ratio (4:3, 16:9, 21:9...): nothing is stretched.
 
 #### Elements
 - **Show weapon / grenade / heading / health block**: Turn each info block on or off
+- **Show vehicle block** (off by default): For the crew, replaces the vanilla vehicle info with speed, altitude and vertical speed (aircraft), fuel and hull, with the vehicle weapon under it
 - **Low ammo warning**: Magazine level under which the ammo counter blinks orange (0% to disable)
 - **Squad markers**: Marks the members of your group with a small icon in the HUD color (team colors optional, orange blink if unconscious), up to a configurable range
 - **Squad / waypoint on the compass**: Direction of the group members and of your waypoint (custom waypoint, task destination or group waypoint) on the compass strip

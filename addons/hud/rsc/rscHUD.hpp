@@ -52,6 +52,15 @@
         LAYOUT_BY_SCRIPT; \
     }
 
+// Vehicle component damage box (HULL, ENG, FUEL...), colored by fnc_updateColor
+#define VEHICLE_COMPONENT(n,idcValue) \
+    class Vehicle_Component_##n : RscText { \
+        idc = idcValue; \
+        style = ST_CENTER; \
+        LAYOUT_BY_SCRIPT; \
+        colorBackground[] = { CWH_COLOR_DEFAULT }; \
+    }
+
 // Radio row: frame, radio name, channel / frequency, transmit / receive indicator, additional channel
 #define RADIO_ROW(n,idcFrame,idcName,idcChannel,idcTransmit,idcAdditional) \
     class Radio_Frame_##n : RscPictureKeepAspect { \
@@ -162,6 +171,48 @@ class GVAR(rscHUD) {
         class Weapon_FireMode_1 : Weapon_FireMode_5 {
             idc = 10161;
         };
+
+        // Vehicle (crew): name, speed, three info lines, one box per component (damage)
+        class Vehicle_Frame : RscPictureKeepAspect {
+            idc = 1400;
+            LAYOUT_BY_SCRIPT;
+            text = QPATHTOEF(ui,data\hud\vehicle_frame_ca.paa);
+            colorText[] = { CWH_COLOR_DEFAULT };
+        };
+        class Vehicle_Name : RscText {
+            idc = 1401;
+            style = ST_LEFT;
+            LAYOUT_BY_SCRIPT;
+        };
+        class Vehicle_Speed : RscText {
+            idc = 1402;
+            style = ST_RIGHT;
+            LAYOUT_BY_SCRIPT;
+        };
+        class Vehicle_Speed_Unit : RscText {
+            idc = 1403;
+            style = ST_LEFT;
+            text = "km/h";
+            LAYOUT_BY_SCRIPT;
+        };
+        class Vehicle_Line_1 : RscText {
+            idc = 1404;
+            style = ST_RIGHT;
+            LAYOUT_BY_SCRIPT;
+        };
+        class Vehicle_Line_2 : Vehicle_Line_1 {
+            idc = 1405;
+        };
+        class Vehicle_Line_3 : Vehicle_Line_1 {
+            idc = 1406;
+        };
+        VEHICLE_COMPONENT(0,1410);
+        VEHICLE_COMPONENT(1,1411);
+        VEHICLE_COMPONENT(2,1412);
+        VEHICLE_COMPONENT(3,1413);
+        VEHICLE_COMPONENT(4,1414);
+        VEHICLE_COMPONENT(5,1415);
+        VEHICLE_COMPONENT(6,1416);
 
         // Grenade
         class Grenade_Frame : RscPictureKeepAspect {
