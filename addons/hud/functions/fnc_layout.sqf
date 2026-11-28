@@ -77,20 +77,40 @@ GVAR(notificationLayout) = [
 // --- Elements positioned here --------------------------------------------------------------
 // [idc, block, anchor H, anchor V, x, y, width, height, font size] (design pixels, 1920x1080 canvas)
 
+// Crew with the vehicle block: the vehicle block takes the place of the weapon block, which goes under it
+private _weaponY = [0, 130] select GVAR(vehicleBlock);
+
 private _elements = [
-    // Weapon (top right): 288x120 block at 1608,24 (texture 288x144)
-    [1010, CWH_BLOCK_WEAPON, "R", "T", 1608, 24, 288, 144],      // Frame
-    [1013, CWH_BLOCK_WEAPON, "R", "T", 1638, 31, 220, 20, 16],   // Name
-    [1011, CWH_BLOCK_WEAPON, "R", "T", 1622, 58, 130, 50],       // Icon
-    [1016, CWH_BLOCK_WEAPON, "R", "T", 1754, 54, 128, 54, 44],   // Rounds left
-    [1012, CWH_BLOCK_WEAPON, "R", "T", 1622, 114, 260, 5],       // Ammo bar
-    [10161, CWH_BLOCK_WEAPON, "R", "T", 1622, 126, 18, 5],       // Fire mode bars
-    [10162, CWH_BLOCK_WEAPON, "R", "T", 1644, 126, 18, 5],
-    [10163, CWH_BLOCK_WEAPON, "R", "T", 1666, 126, 18, 5],
-    [10164, CWH_BLOCK_WEAPON, "R", "T", 1688, 126, 18, 5],
-    [10165, CWH_BLOCK_WEAPON, "R", "T", 1710, 126, 18, 5],
-    [1015, CWH_BLOCK_WEAPON, "R", "T", 1794, 119, 40, 20, 16],   // Magazines left
-    [1014, CWH_BLOCK_WEAPON, "R", "T", 1838, 118, 22, 22],       // Magazine icon
+    // Weapon (top right): 288x120 block at 1608,24 (texture 288x144), lower for the crew
+    [1010, CWH_BLOCK_WEAPON, "R", "T", 1608, 24 + _weaponY, 288, 144],      // Frame
+    [1013, CWH_BLOCK_WEAPON, "R", "T", 1638, 31 + _weaponY, 220, 20, 16],   // Name
+    [1011, CWH_BLOCK_WEAPON, "R", "T", 1622, 58 + _weaponY, 130, 50],       // Icon
+    [1016, CWH_BLOCK_WEAPON, "R", "T", 1754, 54 + _weaponY, 128, 54, 44],   // Rounds left
+    [1012, CWH_BLOCK_WEAPON, "R", "T", 1622, 114 + _weaponY, 260, 5],       // Ammo bar
+    [10161, CWH_BLOCK_WEAPON, "R", "T", 1622, 126 + _weaponY, 18, 5],       // Fire mode bars
+    [10162, CWH_BLOCK_WEAPON, "R", "T", 1644, 126 + _weaponY, 18, 5],
+    [10163, CWH_BLOCK_WEAPON, "R", "T", 1666, 126 + _weaponY, 18, 5],
+    [10164, CWH_BLOCK_WEAPON, "R", "T", 1688, 126 + _weaponY, 18, 5],
+    [10165, CWH_BLOCK_WEAPON, "R", "T", 1710, 126 + _weaponY, 18, 5],
+    [1015, CWH_BLOCK_WEAPON, "R", "T", 1794, 119 + _weaponY, 40, 20, 16],   // Magazines left
+    [1014, CWH_BLOCK_WEAPON, "R", "T", 1838, 118 + _weaponY, 22, 22],       // Magazine icon
+
+    // Vehicle (top right, crew only): 288x120 block at 1608,24 (texture 288x144)
+    [1400, CWH_BLOCK_VEHICLE, "R", "T", 1608, 24, 288, 144],     // Frame
+    [1401, CWH_BLOCK_VEHICLE, "R", "T", 1638, 31, 220, 20, 16],  // Name
+    [1402, CWH_BLOCK_VEHICLE, "R", "T", 1622, 55, 104, 46, 40],  // Speed
+    [1403, CWH_BLOCK_VEHICLE, "R", "T", 1730, 77, 44, 18, 13],   // Speed unit
+    [1404, CWH_BLOCK_VEHICLE, "R", "T", 1774, 56, 108, 16, 12],  // Line 1: fuel
+    [1405, CWH_BLOCK_VEHICLE, "R", "T", 1774, 72, 108, 16, 12],  // Line 2: altitude / engine
+    [1406, CWH_BLOCK_VEHICLE, "R", "T", 1774, 88, 108, 16, 12],  // Line 3: vertical speed / lights
+    // Component boxes: 7 x 34x14, 3 px apart
+    [1410, CWH_BLOCK_VEHICLE, "R", "T", 1622, 110, 34, 14, 10],
+    [1411, CWH_BLOCK_VEHICLE, "R", "T", 1659, 110, 34, 14, 10],
+    [1412, CWH_BLOCK_VEHICLE, "R", "T", 1696, 110, 34, 14, 10],
+    [1413, CWH_BLOCK_VEHICLE, "R", "T", 1733, 110, 34, 14, 10],
+    [1414, CWH_BLOCK_VEHICLE, "R", "T", 1770, 110, 34, 14, 10],
+    [1415, CWH_BLOCK_VEHICLE, "R", "T", 1807, 110, 34, 14, 10],
+    [1416, CWH_BLOCK_VEHICLE, "R", "T", 1844, 110, 34, 14, 10],
 
     // Grenade (under the weapon): 128x64 block at 1768,154
     [1020, CWH_BLOCK_GRENADE, "R", "T", 1768, 154, 128, 64],     // Frame
@@ -132,7 +152,7 @@ private _elements = [
     // Left, under the health block (and the ACE stamina bar)
     case "left": {[0, 1, 2] apply {["L", "T", 24, 120 + 54 * _x]}};
     // Top right, under the grenade block
-    default {[0, 1, 2] apply {["R", "T", 1704, 228 + 54 * _x]}};
+    default {[0, 1, 2] apply {["R", "T", 1704, 228 + _weaponY + 54 * _x]}};
 });
 
 {

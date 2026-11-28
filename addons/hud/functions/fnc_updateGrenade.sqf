@@ -16,7 +16,8 @@ Author:
 
 (currentThrowable player) params [["_magazine", ""]];
 
-if (!GVAR(showGrenade) || {_magazine == ""}) exitWith {
+// Crew can't throw from their seat
+if (!GVAR(showGrenade) || {GVAR(isCrew)} || {_magazine == ""}) exitWith {
     {
         _x ctrlShow false;
     } forEach CWH_CTRL_GRENADE;

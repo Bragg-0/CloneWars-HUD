@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.2.0
+
+### New
+
+- **HUD in vehicles** setting: passengers only (default, as before), passengers, pilots and drivers, or all seats. The HUD is always hidden while looking through a turret optic
+- For the crew, the vanilla vehicle info is kept (vehicle weapon, ammo...), the weapon and grenade blocks are hidden
+- Vehicle weapons without ammunition (horn) are not shown in the weapon block
+- Optional **vehicle block** (disabled by default), replacing the vanilla vehicle info: speed, fuel, altitude and vertical speed (aircraft) or engine and lights, and one box per component (hull, engine, fuel tank, wheels, tracks, turret, gun, avionics, rotors) turning orange when damaged and red when destroyed, with the vehicle weapon (pilot guns, turret) in the weapon block under it
+
 ## 4.1.0
 
 Thanks to Berry [16th] for the detailed feedback.

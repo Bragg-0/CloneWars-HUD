@@ -97,35 +97,40 @@ function Save-Texture($canvas, [string]$Name, [switch]$PngOnly) {
     }
 }
 
-# --- Weapon block: 288x120 design px on a 288x144 canvas -> 1024x512 ----------
+# --- Weapon and vehicle blocks: 288x120 design px on a 288x144 canvas -> 1024x512
 # The bottom of the canvas stays empty (2:1 texture). Keep in sync with fnc_layout.
+# The vehicle block uses the same frame, without the ammo bar track.
 
-$c = New-Canvas 1024 512 288
-$g = $c.G
+foreach ($block in @(@('weapon_frame_ca', $true), @('vehicle_frame_ca', $false))) {
+    $c = New-Canvas 1024 512 288
+    $g = $c.G
 
-$outline = New-Path @(26,6, 282,6, 282,96, 262,116, 6,116, 6,26)
-Add-Fill $g $outline
-Add-Line $g $outline
+    $outline = New-Path @(26,6, 282,6, 282,96, 262,116, 6,116, 6,26)
+    Add-Fill $g $outline
+    Add-Line $g $outline
 
-# Double line on the top-left cut corner
-Add-Line $g (New-Path @(11,30, 30,11) $false) 1.2 200 $false
-# Accent bar on the right edge
-Add-Line $g (New-Path @(282,34, 282,76) $false) 4.5
-# Separator under the weapon name, with a small end marker
-Add-Line $g (New-Path @(34,29, 274,29) $false) 1 110 $false
-Add-Rect $g 266 26.5 8 5 220
-# Ammo bar track
-Add-Rect $g 14 90 260 5 38
-# Hatching next to the bottom-right cut corner
-foreach ($offset in 0, 6) {
-    Add-Line $g (New-Path @((258 - $offset),112, (266 - $offset),104) $false) 1.2 150 $false
+    # Double line on the top-left cut corner
+    Add-Line $g (New-Path @(11,30, 30,11) $false) 1.2 200 $false
+    # Accent bar on the right edge
+    Add-Line $g (New-Path @(282,34, 282,76) $false) 4.5
+    # Separator under the name, with a small end marker
+    Add-Line $g (New-Path @(34,29, 274,29) $false) 1 110 $false
+    Add-Rect $g 266 26.5 8 5 220
+    # Ammo bar track (weapon only)
+    if ($block[1]) {
+        Add-Rect $g 14 90 260 5 38
+    }
+    # Hatching next to the bottom-right cut corner
+    foreach ($offset in 0, 6) {
+        Add-Line $g (New-Path @((258 - $offset),112, (266 - $offset),104) $false) 1.2 150 $false
+    }
+    # Notches on the left edge
+    Add-Rect $g 6 50 5 2 230
+    Add-Rect $g 6 58 5 2 230
+    Add-Rect $g 6 66 5 2 230
+
+    Save-Texture $c $block[0]
 }
-# Notches on the left edge
-Add-Rect $g 6 50 5 2 230
-Add-Rect $g 6 58 5 2 230
-Add-Rect $g 6 66 5 2 230
-
-Save-Texture $c 'weapon_frame_ca'
 
 # --- Grenade block: 128x64 design px -> 512x256 -------------------------------
 

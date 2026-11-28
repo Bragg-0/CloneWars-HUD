@@ -54,6 +54,16 @@ CWH_CTRL_HEALTH_VALUE_1 ctrlSetTextColor ([[CWH_COLOR_WHITE], [CWH_COLOR_EMPTY]]
 CWH_CTRL_HEALTH_BAR_2 ctrlSetTextColor ([_color, [CWH_COLOR_WARNING]] select GVAR(healthRow2Warning));
 CWH_CTRL_HEALTH_VALUE_2 ctrlSetTextColor ([[CWH_COLOR_WHITE], [CWH_COLOR_WARNING]] select GVAR(healthRow2Warning));
 
+// Vehicle components: HUD color when fine, orange when damaged, red when (nearly) destroyed
+{
+    private _damage = (GVAR(vehicleComponents) param [_forEachIndex, ["", 0]]) select 1;
+    _x ctrlSetBackgroundColor (switch (true) do {
+        case (_damage >= 0.9): {[CWH_COLOR_EMPTY]};
+        case (_damage >= 0.3): {[CWH_COLOR_WARNING]};
+        default {(_color select [0, 3]) + [0.45]};
+    });
+} forEach CWH_CTRL_VEHICLE_COMPONENTS;
+
 // Radio rows: green while transmitting, amber while receiving (frame and indicator)
 {
     _x params ["_frame", "", "", "_indicator"];

@@ -89,6 +89,23 @@ _fonts sort true;
     [_fonts, _fonts, (_fonts find "RobotoCondensed") max 0]
 ] call CBA_fnc_addSetting;
 
+// Vehicles
+[
+    QGVAR(vehicleMode),
+    "LIST",
+    [LLSTRING(vehicleMode), LLSTRING(vehicleMode_Description)],
+    _categoryGlobal,
+    [["passenger", "driver", "all"], [LLSTRING(vehicleMode_passenger), LLSTRING(vehicleMode_driver), LLSTRING(vehicleMode_all)], 0]
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(showVehicle),
+    "CHECKBOX",
+    [LLSTRING(showVehicle), LLSTRING(showVehicle_Description)],
+    _categoryElements,
+    false
+] call CBA_fnc_addSetting;
+
 // Elements
 [
     QGVAR(showWeapon),

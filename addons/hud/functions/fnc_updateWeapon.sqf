@@ -15,9 +15,20 @@ Author:
     Bragg
 ---------------------------------------------------------------------------- */
 
-(weaponState player) params [["_weapon", ""], ["_muzzle", ""], ["_mode", ""], ["_magazine", ""], ["_ammo", 0]];
+// Crew: weapon of the player's turret (pilot guns for the pilot, turret for a gunner)
+private _vehicle = objectParent player;
+private _turret = [];
+private _state = if (GVAR(isCrew)) then {
+    _turret = _vehicle unitTurret player;
+    weaponState [_vehicle, _turret]
+} else {
+    weaponState player
+};
+_state params [["_weapon", ""], ["_muzzle", ""], ["_mode", ""], ["_magazine", ""], ["_ammo", 0]];
 
-if (!GVAR(showWeapon) || {_weapon == ""}) exitWith {
+// Crew without the vehicle block: the vanilla vehicle info already shows the vehicle weapon
+// Crew: vehicle weapons without magazine (horn) are not shown
+if (!GVAR(showWeapon) || {GVAR(isCrew) && {!GVAR(vehicleBlock) || {_magazine == ""}}} || {_weapon == ""}) exitWith {
     {
         _x ctrlShow false;
     } forEach CWH_CTRL_WEAPON;
@@ -51,6 +62,12 @@ CWH_CTRL_WEAPON_BULLET_COUNT progressSetPosition ([_ammo / _capacity, 1] select 
 CWH_CTRL_WEAPON_AMMO ctrlSetText str _ammo;
 
 CWH_CTRL_WEAPON_MAGAZINE_ICON ctrlSetText _magazineIcon;
-CWH_CTRL_WEAPON_MAGAZINE_COUNT ctrlSetText str ({_x == _magazine} count magazines player);
+// Spare magazines (the turret list includes the loaded one)
+private _spare = if (GVAR(isCrew)) then {
+    (({_x == _magazine} count (_vehicle magazinesTurret _turret)) - 1) max 0
+} else {
+    {_x == _magazine} count magazines player
+};
+CWH_CTRL_WEAPON_MAGAZINE_COUNT ctrlSetText str _spare;
 
 GVAR(fireModeLevel) = _fireModeLevel;

@@ -473,6 +473,18 @@
             <Spanish>Marca a los miembros de tu grupo con un pequeño icono del color del HUD. Parpadea en naranja si están inconscientes.</Spanish>
             <German>Markiert die Mitglieder deiner Gruppe mit einem kleinen Symbol in der HUD-Farbe. Es blinkt orange, wenn sie bewusstlos sind.</German>
         </Key>
+        <Key ID="str_cwh_hud_showVehicle">
+            <English>Show vehicle block</English>
+            <French>Afficher le bloc véhicule</French>
+            <Spanish>Mostrar el bloque de vehículo</Spanish>
+            <German>Fahrzeugblock anzeigen</German>
+        </Key>
+        <Key ID="str_cwh_hud_showVehicle_description">
+            <English>For the crew, replaces the vanilla vehicle info: speed, fuel, altitude and vertical speed (aircraft) or engine and lights, damage of each component, with the vehicle weapon in the weapon block under it. Disabled: the vanilla vehicle info is kept.</English>
+            <French>Pour l'équipage, remplace l'info véhicule d'Arma : vitesse, carburant, altitude et vitesse verticale (aéronefs) ou moteur et phares, état de chaque composant, avec l'arme du véhicule dans le bloc arme en dessous. Désactivé : l'info véhicule d'Arma est conservée.</French>
+            <Spanish>Para la tripulación, sustituye la información de vehículo original: velocidad, combustible, altitud y velocidad vertical (aeronaves) o motor y luces, estado de cada componente, con el arma del vehículo debajo, en el bloque de arma. Desactivado: se conserva la información de vehículo original.</Spanish>
+            <German>Ersetzt für die Besatzung die Standard-Fahrzeuganzeige: Geschwindigkeit, Treibstoff, Höhe und Steigrate (Luftfahrzeuge) oder Motor und Licht, Zustand jeder Komponente, mit der Fahrzeugwaffe darunter im Waffenblock. Deaktiviert: Die Standard-Fahrzeuganzeige bleibt erhalten.</German>
+        </Key>
         <Key ID="str_cwh_hud_showWeapon">
             <English>Show weapon block</English>
             <French>Afficher le bloc arme</French>
@@ -532,6 +544,60 @@
             <French>Si activé, le filtre solaire (visière assombrie) sera actif au début de la mission.</French>
             <Spanish>Si está activado, el filtro solar (visor más oscuro) estará activo al inicio de la misión.</Spanish>
             <German>Wenn aktiviert, ist der Sonnenfilter (dunkleres Visier) zu Beginn der Mission aktiv.</German>
+        </Key>
+        <Key ID="str_cwh_hud_vehicleMode">
+            <English>HUD in vehicles</English>
+            <French>HUD en véhicule</French>
+            <Spanish>HUD en vehículos</Spanish>
+            <German>HUD in Fahrzeugen</German>
+        </Key>
+        <Key ID="str_cwh_hud_vehicleMode_all">
+            <English>All seats</English>
+            <French>Toutes les places</French>
+            <Spanish>Todos los asientos</Spanish>
+            <German>Alle Sitze</German>
+        </Key>
+        <Key ID="str_cwh_hud_vehicleMode_description">
+            <English>Seats where the HUD is shown in a vehicle. The HUD is always hidden while looking through a turret optic.</English>
+            <French>Places où le HUD est affiché dans un véhicule. Le HUD est toujours masqué dans une optique de tourelle.</French>
+            <Spanish>Asientos en los que se muestra el HUD en un vehículo. El HUD siempre se oculta al mirar por una óptica de torreta.</Spanish>
+            <German>Sitze, auf denen das HUD in einem Fahrzeug angezeigt wird. In einer Turmoptik ist das HUD immer ausgeblendet.</German>
+        </Key>
+        <Key ID="str_cwh_hud_vehicleMode_driver">
+            <English>Passengers, pilots and drivers</English>
+            <French>Passagers, pilotes et conducteurs</French>
+            <Spanish>Pasajeros, pilotos y conductores</Spanish>
+            <German>Passagiere, Piloten und Fahrer</German>
+        </Key>
+        <Key ID="str_cwh_hud_vehicleMode_passenger">
+            <English>Passengers only</English>
+            <French>Passagers seulement</French>
+            <Spanish>Solo pasajeros</Spanish>
+            <German>Nur Passagiere</German>
+        </Key>
+        <Key ID="str_cwh_hud_vehicle_engineOff">
+            <English>ENGINE OFF</English>
+            <French>MOTEUR OFF</French>
+            <Spanish>MOTOR OFF</Spanish>
+            <German>MOTOR AUS</German>
+        </Key>
+        <Key ID="str_cwh_hud_vehicle_engineOn">
+            <English>ENGINE ON</English>
+            <French>MOTEUR ON</French>
+            <Spanish>MOTOR ON</Spanish>
+            <German>MOTOR AN</German>
+        </Key>
+        <Key ID="str_cwh_hud_vehicle_fuel">
+            <English>FUEL</English>
+            <French>CARB.</French>
+            <Spanish>COMB.</Spanish>
+            <German>TREIB.</German>
+        </Key>
+        <Key ID="str_cwh_hud_vehicle_lightsOn">
+            <English>LIGHTS ON</English>
+            <French>PHARES ON</French>
+            <Spanish>LUCES ON</Spanish>
+            <German>LICHT AN</German>
         </Key>
     </Package>
 </Project>
